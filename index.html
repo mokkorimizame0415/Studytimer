@@ -315,7 +315,13 @@ function refreshTimer(){if(!ready)return;let nowDay=todayKey();if(nowDay!==lastT
 setInterval(refreshTimer,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimer()});window.addEventListener('pageshow',refreshTimer);document.addEventListener('pointerdown',unlockAudio,{passive:true});
 </script><script type="module">
 /* ===== Firebase設定：Firebaseコンソール > プロジェクトの設定 > マイアプリ(Web) の値に置き換えてください ===== */
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+const firebaseConfig={apiKey: "AIzaSyAkMvSlDYAIYiOGaGUB6AGHeo5f2FNTGQA",
+  authDomain: "studytimer-c72c3.firebaseapp.com",
+  projectId: "studytimer-c72c3",
+  storageBucket: "studytimer-c72c3.firebasestorage.app",
+  messagingSenderId: "1027117419485",
+  appId: "1:1027117419485:web:2849ebd0b40f6aa775c434",
+  };
 const KEYN='study-blocks-key';
 if(firebaseConfig.apiKey.startsWith('YOUR_')){App.gate('Firebaseの設定が未入力です。HTML内の firebaseConfig を書き換えてください。');window.cloud={}}
 else{
