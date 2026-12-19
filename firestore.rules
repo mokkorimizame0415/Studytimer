@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /sync/{key}/{document=**} {
+      allow read, write: if key.size() >= 16;
+    }
+  }
+}
