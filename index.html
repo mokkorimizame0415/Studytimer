@@ -357,7 +357,7 @@ function delSubject(i){subjDraft.splice(i,1);renderSubj()}
 function renderEv(){$('evList').innerHTML=evDraft.map((e,i)=>'<div class="ev-row"><input value="'+esc(e.name)+'" placeholder="予定名（例：期末テスト）" maxlength="30" oninput="evDraft['+i+'].name=this.value"><input type="date" value="'+esc(e.date)+'" onchange="evDraft['+i+'].date=this.value"><button type="button" class="tbtn" aria-label="削除" onclick="evDraft.splice('+i+',1);renderEv()">✕</button></div>').join('')}
 $('subjNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSubject()}});
 $('todoNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTodo()}});
-$('setForm').addEventListener('submit',e=>{e.preventDefault();addSubject();const n=Math.round(Number($('setCount').value)),m=Math.round(Number($('setMin').value));if(!(n>=1&&n<=12&&m>=1&&m<=240)){notify('セット数は1〜12、時間は1〜240分で入力してください');return}
+$('setForm').addEventListener('submit',e=>{e.preventDefault();addSubject();const n=Math.round(Number($('setCount').value)),m=Math.round(Number($('setMin').value));if(!(n>=1&&n<=50&&m>=1&&m<=240)){notify('セット数は1〜50、時間は1〜240分で入力してください');return}
 const old=cfg();if(data.active&&(n!==old.setCount||m!==old.setMin)){notify('タイマーを終了してから変更してください');return}
 data.settings={subjects:[...subjDraft],setMin:m,setCount:n,colors:{...(old.colors||{}),...colDraft},events:evDraft.filter(e=>e.name.trim()&&e.date).map(e=>({name:e.name.trim(),date:e.date}))};const k=todayKey(),d=data.days[k];
 if(d&&(n!==old.setCount||m!==old.setMin)){if(!totals(k).seconds&&!d.note&&!d.blocks.some(hasContents)){const tl=d.todos;data.days[k]=blank();if(tl)data.days[k].todos=tl;dirty.add(k)}else{d.setMin=m;d.maxSets=n;if(d.goal>n){d.periodGoals=spreadGoal(n,d);d.goal=n}dirty.add(k)}}
@@ -377,7 +377,14 @@ function refreshTimer(){if(!ready)return;let nowDay=todayKey();if(nowDay!==lastT
 setInterval(refreshTimer,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimer()});window.addEventListener('pageshow',refreshTimer);document.addEventListener('pointerdown',unlockAudio,{passive:true});
 </script><script type="module">
 /* ===== Firebase設定：Firebaseコンソール > プロジェクトの設定 > マイアプリ(Web) の値に置き換えてください ===== */
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+const firebaseConfig={apiKey: "AIzaSyAkMvSlDYAIYiOGaGUB6AGHeo5f2FNTGQA",
+  authDomain: "studytimer-c72c3.firebaseapp.com",
+  databaseURL: "https://studytimer-c72c3-default-rtdb.firebaseio.com",
+  projectId: "studytimer-c72c3",
+  storageBucket: "studytimer-c72c3.firebasestorage.app",
+  messagingSenderId: "1027117419485",
+  appId: "1:1027117419485:web:2849ebd0b40f6aa775c434",
+  };
 const KEYN='study-blocks-key';
 if(firebaseConfig.apiKey.startsWith('YOUR_')){App.gate('Firebaseの設定が未入力です。HTML内の firebaseConfig を書き換えてください。');window.cloud={}}
 else{
