@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Study Blocks"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Study Blocks</title>
+<style>
+:root{--bg:#ffffff;--paper:#fff;--ink:#252525;--muted:#6b6b6b;--accent:#323232;--accent-soft:#f3f3f3;--line:#e6e6e6;--green:#53775f;--green-soft:#edf3ee;--shadow:none;--radius:14px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #91a2ff;outline-offset:3px}button:disabled{opacity:.35;cursor:default}header{background:var(--paper);border-bottom:1px solid var(--line)}.topbar{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:17px 28px;gap:20px}.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.4px}.mark{display:grid;grid-template-columns:repeat(3,7px);gap:3px;background:var(--accent);padding:10px;border-radius:11px}.mark span{height:7px;background:#fff;border-radius:2px}.mark span:nth-child(n+5){opacity:.4}.tabs{display:flex;gap:5px;background:var(--bg);padding:4px;border-radius:11px}.tabs button{padding:8px 18px;border-radius:8px;color:var(--muted);font-size:14px;font-weight:650}.tabs button.active{color:var(--accent);background:#fff;box-shadow:0 1px 5px #0000000c}main{max-width:1120px;margin:auto;padding:32px 28px 60px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 23px;gap:16px}.eyebrow{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.04em;margin-bottom:5px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.25}h2{font-size:19px;letter-spacing:-.3px}.date-nav{display:flex;align-items:center;gap:7px}.date-nav button,.small-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600}.date-nav button.icon-btn{font-size:22px;line-height:1;width:40px;height:40px;padding:0}.date-nav input{width:130px;max-width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;color:var(--ink);font-size:14px;min-height:40px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:23px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:23px}.summary{background:#24365c;color:#fff;border:none;padding:26px;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}.summary .sub{color:#c3cce0;font-size:14px}.summary .total{font-size:39px;font-weight:800;line-height:1.1;letter-spacing:-2px;margin:11px 0 7px;font-variant-numeric:tabular-nums}.summary .total small{font-size:16px;letter-spacing:0;font-weight:500;color:#c3cce0}.summary-text{flex:1;min-width:0}.summary .goal-label{font-size:13px;color:#d7dff1}.segments{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}.segment{height:7px;border-radius:4px;background:#ffffff20;overflow:hidden}.segment i{display:block;height:100%;background:#a6b7ff;border-radius:4px}.ring{--p:0%;width:108px;height:108px;flex:0 0 108px;background:conic-gradient(#a6b7ff var(--p),#ffffff24 0);border-radius:50%;display:grid;place-items:center}.ring-inner{background:#24365c;width:91px;height:91px;border-radius:50%;display:flex;justify-content:center;align-items:center;flex-direction:column}.ring strong{font-size:27px;line-height:1}.ring small{font-size:12px;color:#ccd5ec;margin-top:5px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px;gap:10px}.section-head p{font-size:13px;color:var(--muted)}.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 8px #202a4006;min-width:0}.block.done{background:#f0faf6;border-color:#bde6d6}.block.running{border-color:#94a4fc;box-shadow:0 0 0 2px #dce2ff}.block-top{display:flex;align-items:center;gap:10px}.check{width:27px;height:27px;flex:0 0 27px;border:1.5px solid #c3cad7;border-radius:8px;display:grid;place-items:center;font-weight:800;transition:.15s}.done .check{background:var(--green);border-color:var(--green);color:#fff}.blockname{font-weight:750;flex:1;font-size:16px}.edit{font-size:14px;color:var(--muted);padding:4px 0 4px 8px}.task{font-size:15px;margin:14px 0 4px;font-weight:650;overflow-wrap:anywhere;min-height:23px}.task.empty{color:var(--muted);font-weight:400}.subject{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:5px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.block-bottom{display:flex;gap:8px;align-items:center;margin-top:14px}.block-time{font-size:14px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums;flex:1;white-space:nowrap}.start{border-radius:9px;padding:8px 12px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:700;white-space:nowrap}.done .start{background:var(--green-soft);color:var(--green)}.running .start{background:var(--accent);color:#fff}.minibar{background:#e9ecf2;border-radius:8px;height:4px;overflow:hidden;margin-top:12px}.minibar i{display:block;height:100%;background:var(--accent);border-radius:8px}.done .minibar i{background:var(--green)}.side{display:grid;gap:15px}.side h2{font-size:17px;margin-bottom:14px}.timer{text-align:center}.timer-title{font-size:14px;font-weight:650;color:var(--muted)}.timer-value{font-size:43px;font-weight:750;letter-spacing:-2px;line-height:1.25;margin:10px 0;font-variant-numeric:tabular-nums}.timer-note{font-size:13px;color:var(--muted);margin-bottom:15px}.timer-actions{display:flex;gap:8px}.primary,.secondary{padding:11px 15px;border-radius:10px;font-size:14px;font-weight:700;flex:1}.primary{background:var(--accent);color:white}.secondary{background:#f0f2f6;color:#4c5870}.goal-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.goal-row label{color:var(--muted);font-size:14px}.goal-row select{border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);background:#fff;font-weight:650;font-size:14px}.hint{font-size:13px;color:var(--muted);margin-top:12px}.note{width:100%;min-height:99px;resize:vertical;border:1px solid var(--line);background:#fafbfc;border-radius:10px;padding:11px;font-size:14px;color:var(--ink)}.note::placeholder{color:#8992a3}.history-top{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}.stat p{font-size:14px;color:var(--muted)}.stat strong{font-size:30px;letter-spacing:-1px;display:block;margin-top:5px}.week-chart{display:flex;justify-content:space-around;align-items:end;height:190px;padding:12px 0 0;gap:8px}.day-col{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;flex:1;min-width:0;font-size:13px;color:var(--muted);gap:6px}.day-col .bar-area{height:130px;display:flex;align-items:end;justify-content:center;width:100%}.day-col .bar{border-radius:6px 6px 2px 2px;width:min(36px,80%);background:#a0aee9;min-height:3px}.day-col.today .bar{background:var(--accent)}.day-col strong{font-size:12px;color:var(--ink)}.history-list{margin-top:18px}.hist-row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:15px;width:100%;padding:15px 0;border-bottom:1px solid var(--line)}.hist-row:last-child{border:0}.hist-row strong{display:block}.hist-row span{font-size:13px;color:var(--muted)}.empty-history{color:var(--muted);padding:20px 0;font-size:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#24365c;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;z-index:20;max-width:92%;width:max-content;box-shadow:var(--shadow)}dialog{border:1px solid var(--line);border-radius:20px;width:min(440px,calc(100% - 28px));padding:24px;color:var(--ink);box-shadow:0 16px 60px #0003}dialog::backdrop{background:#17213b66}dialog h2{margin-bottom:18px}dialog label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}dialog input,dialog select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:15px;color:var(--ink)}.modal-actions{display:flex;gap:8px;margin-top:19px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:27px}.storage-warning{background:#fff1d6;border-radius:10px;padding:10px;margin-bottom:15px;font-size:14px}
+@media(max-width:780px){main{padding:22px 16px 45px}.topbar{padding:11px 16px;gap:10px}.tabs button{padding:7px 12px}.layout{grid-template-columns:1fr;gap:18px}.side{grid-template-columns:1fr 1fr}.side .timer{grid-column:1/-1}.page-head{align-items:start;flex-wrap:wrap}.page-head h1{font-size:27px}.panel{padding:18px}.summary{padding:22px}.section-head{margin-top:22px}}
+@media(max-width:460px){.blocks{gap:9px}.block{padding:12px}.blockname{font-size:14px}.block-top{gap:7px}.check{width:25px;height:25px;flex-basis:25px}.block-time{font-size:12px}.start{padding:8px;font-size:13px}.edit{font-size:12px}.summary{gap:12px}.summary .total{font-size:32px}.ring{width:88px;height:88px;flex-basis:88px}.ring-inner{width:74px;height:74px}.ring strong{font-size:23px}.ring small{font-size:11px}.side{grid-template-columns:1fr}.logo{font-size:16px}.mark{padding:8px}.tabs button{font-size:13px;padding:7px 10px}.page-head{margin-bottom:17px}.date-nav{width:100%;justify-content:flex-start}.history-top .stat strong{font-size:25px}}
+
+/* Minimal white visual system */
+body{background:#fff}
+header{border-color:#eeeeee}
+.topbar{padding-top:20px;padding-bottom:20px}
+.logo{font-weight:750;letter-spacing:-.3px}
+.mark{background:transparent;padding:2px;gap:3px;border-radius:0}
+.mark span{background:#303030}
+.mark span:nth-child(n+5){opacity:.2}
+.tabs{background:#f6f6f6;border:1px solid #eee;border-radius:9px}
+.tabs button{border-radius:6px}
+.tabs button.active{box-shadow:none;background:#fff;color:#222}
+.page-head{margin-bottom:25px}
+.eyebrow{font-weight:500;letter-spacing:.02em}
+h1{font-weight:750}
+.panel{box-shadow:none}
+.summary{background:#fff;color:var(--ink);border:1px solid var(--line);padding:26px}
+.summary .sub,.summary .goal-label,.summary .total small{color:var(--muted)}
+.summary .total{font-weight:750;letter-spacing:-1.4px}
+.segments{gap:5px}
+.segment{height:6px;background:#eeeeee}
+.segment i{background:#454545}
+.ring{background:conic-gradient(#454545 var(--p),#f0f0f0 0)}
+.ring-inner{background:#fff}
+.ring small{color:var(--muted)}
+.block{box-shadow:none;border-radius:12px}
+.block.done{background:#fff;border-color:#c9d8cd}
+.block.running{border-color:#777;box-shadow:none}
+.check{border-color:#cfcfcf;border-radius:6px}
+.done .check{background:var(--green);border-color:var(--green)}
+.subject{background:#f5f5f5;color:#6a6a6a}
+.start{border:1px solid #e8e8e8;background:#fff;color:#292929;border-radius:8px}
+.start:not(:disabled):hover{background:#f4f4f4}
+.running .start{background:#333;color:#fff;border-color:#333}
+.done .start{border-color:#e1ebe3;background:#f6f9f6;color:var(--green)}
+.minibar{height:3px;background:#f0f0f0}
+.minibar i{background:#555}
+.primary{background:#303030;border-radius:8px}
+.secondary{background:#f4f4f4;color:#555;border-radius:8px}
+.timer-value{letter-spacing:-1.5px}
+.note{background:#fff;border-radius:8px}
+.note::placeholder{color:#888}
+.goal-row select,.date-nav button,.date-nav input{border-radius:8px}
+.day-col .bar{background:#c9c9c9}
+.day-col.today .bar{background:#454545}
+.toast{background:#333}
+:focus-visible{outline-color:#9c9c9c!important}
+dialog{border-radius:14px}
+@media(max-width:780px){.topbar{padding:13px 16px}.summary{padding:22px}}
+@media(max-width:460px){.summary{padding:19px}.ring{width:88px;height:88px}.ring-inner{width:74px;height:74px}.mark{padding:2px}.page-head{margin-bottom:17px}}
+
+/* Time bands */
+.schedule-now{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:15px 18px;border:1px solid var(--line);border-radius:12px}
+.schedule-now strong{font-size:16px;font-weight:750;display:block}
+.schedule-now p{font-size:13px;color:var(--muted)}
+.now-remaining{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.now-remaining strong{font-size:20px}
+.periods{display:grid;gap:15px}
+.period{border:1px solid #e9e9e9;border-radius:14px;padding:15px}
+.period.current{border-color:#777}
+.period-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.period-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.period-title h3{margin:0;font-size:17px;font-weight:750;letter-spacing:-.2px}
+.period-title span{font-size:13px;color:var(--muted)}
+.period.current .period-status{background:#f2f2f2;color:#333}
+.period-status{font-size:12px;font-weight:650;background:#f7f7f7;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.period-progress{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.period-progress strong{font-weight:700}
+.period-progress .left{font-size:13px;color:var(--muted)}
+.period-progress select{color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff;font-size:13px;min-height:32px}
+.period .blocks{gap:10px}
+.period .block{box-shadow:none}
+.period.complete .period-progress strong{color:var(--green)}
+@media(max-width:460px){.period{padding:12px}.period-title{gap:6px}.period-title h3{font-size:16px}.period-title span{font-size:12px}.period .blocks{gap:7px}.period .block{padding:9px}.period .block-top{gap:5px}.period .blockname{font-size:13px}.period .edit{padding-left:4px}.period .block-time{font-size:11px}.period .start{padding:6px;font-size:12px}.period .check{width:24px;height:24px;flex-basis:24px}}
+
+.carry-actions{margin-top:12px;padding:11px 0 0;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.carry-actions button{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:650;background:#fff;color:var(--ink);min-height:36px;text-align:center}
+.carry-actions .carry-btn{background:#323232;border-color:#323232;color:#fff}
+.carry-actions button:hover{filter:brightness(.96)}
+.carry-actions.hidden{display:none!important}
+.carry-tag{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+.empty-period{grid-column:1/-1;font-size:13px;color:var(--muted);padding:10px 0}
+@media(max-width:460px){.carry-actions button{flex:1 1 auto}}
+
+/* Study contents and target-dependent blocks */
+.study-items{display:grid;gap:9px;margin-top:12px}
+.study-item{display:flex;align-items:flex-start;gap:7px;min-width:0;flex-wrap:wrap}
+.study-item+.study-item{border-top:1px solid #eee;padding-top:8px}
+.study-item .subject{flex:0 0 auto;font-size:12px;max-width:100%}
+.study-item-text{font-size:14px;font-weight:600;overflow-wrap:anywhere;flex:1;min-width:40px}
+.study-item-min{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.extra-records{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.extra-records summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;padding:2px 0 9px}
+.extra-records .block{background:#fafafa}
+#editor{max-height:90dvh;overflow-y:auto;width:min(520px,calc(100% - 24px))}
+.editor-list{display:grid;gap:10px;margin-bottom:12px}
+.editor-item{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px}
+.editor-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:650;font-size:14px}
+.editor-item-head button{color:var(--muted);font-size:13px;padding:3px 5px}
+.editor-fields{display:grid;grid-template-columns:1fr 106px;gap:9px;align-items:end}
+.editor-item input,.editor-item select{margin-bottom:8px;font-size:16px;padding:9px}
+.editor-item .editor-fields input,.editor-item .editor-fields select{margin-bottom:0}
+.editor-add{display:block;width:100%;border:1px dashed #ccc;border-radius:9px;padding:10px;margin-bottom:14px;color:#444;font-size:14px;font-weight:650}
+.editor-total{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 14px;color:var(--muted)}
+.editor-total strong{color:var(--ink)}
+.editor-total button{font-size:13px;border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.editor-error{font-size:13px;color:#a32d2d;margin-bottom:10px}
+@media(max-width:460px){.study-item{gap:5px}.study-item-text{font-size:13px}.study-item-min{font-size:12px}.study-item .subject{font-size:11px}.editor-item{padding:10px}}
+
+.timer-alerts{border-top:1px solid var(--line);margin-top:17px;padding-top:15px;text-align:left}
+.timer-alerts summary{font-size:14px;font-weight:650;cursor:pointer}
+.timer-alerts .alert-row{display:flex;align-items:center;gap:8px;margin:12px 0}
+.timer-alerts .alert-row label{font-size:14px;flex:1}
+.timer-alerts input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+.timer-alerts .small-btn{padding:7px 10px;font-size:13px}
+.timer-alerts .native-start{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:14px;font-weight:700}
+.timer-alerts .hint{line-height:1.55;margin-top:8px}
+.timer-alerts ol{font-size:13px;padding-left:20px;margin:8px 0;color:var(--muted)}
+.timer-alerts li{margin-bottom:5px}
+.timer-completed{margin:12px 0 0;padding:10px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:650}
+
+/* Auth gate / settings / search */
+.gate{position:fixed;inset:0;background:#fff;z-index:50;display:grid;place-items:center;padding:20px}
+.gate-card{text-align:center;max-width:340px;display:grid;gap:18px;justify-items:center}
+.gate-card p{color:var(--muted);font-size:14px}
+.gate-card .primary,.gate-card .secondary{flex:none;width:100%}.gate-setup{display:grid;gap:10px;width:100%}
+#setBtn{padding:8px 14px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.subj-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#f5f5f5;border-radius:999px;padding:5px 6px 5px 12px;font-size:14px}
+.chip button{width:22px;height:22px;border-radius:50%;color:var(--muted);font-size:12px}
+.chip button:hover{background:#e6e6e6}
+.subj-add{display:flex;gap:8px;margin-bottom:15px}
+.subj-add input{margin-bottom:0!important}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.search-row input,.search-row select{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:var(--ink);min-height:40px;font-size:14px}
+.search-row input[type=search]{flex:1;min-width:160px}
+.search-row label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.search-count{font-size:13px;color:var(--muted);margin:14px 0 2px}
+.hit-main{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:5px}
+.hit-main .subject{flex:0 0 auto}
+.hit-main span.t{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.history-list{margin-top:18px}
+@media(max-width:460px){.topbar{flex-wrap:wrap}}
+
+.events{display:grid;gap:8px;margin-bottom:16px}
+.ev{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.ev small{color:var(--muted);margin-left:6px;font-size:12px}
+.ev strong{font-size:18px;white-space:nowrap}
+.todo-add{display:flex;gap:8px}
+.todo-add input{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:14px;min-width:0;color:var(--ink)}
+.todo-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.todo{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:15px}
+.todo input{width:18px;height:18px;flex:none;accent-color:#454545}
+.todo .tt{flex:1;overflow-wrap:anywhere}
+.todo .tt small{margin-left:6px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.todo.done .tt,.todo.carried .tt{color:#b3b3b3}
+.todo.done .tt{text-decoration:line-through}
+.tbtn{color:var(--muted);font-size:12px;padding:4px 7px;border-radius:6px;white-space:nowrap}
+.tbtn:hover{background:#f0f0f0}
+.empty-todo{color:var(--muted);font-size:13px}
+.carry-all{margin-top:10px;width:100%}
+.timer-multi{margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.timer-multi select{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink);font-size:14px}
+.bar.stack{display:flex;flex-direction:column-reverse;overflow:hidden;background:none!important}
+.bar.stack i{display:block;min-height:2px}
+.week-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.week-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.week-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.week-legend b{color:var(--ink);font-weight:650}
+.search-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#f5f5f5;border-radius:10px;padding:12px 14px;margin:14px 0 4px;font-size:14px}
+.search-total strong{font-size:22px}
+#settings form{max-height:78vh;overflow:auto;padding-right:2px}
+.chip input[type=color]{display:inline-block;width:20px;height:20px;padding:0;margin:0 2px 0 0;border:none;border-radius:50%;background:none;cursor:pointer}
+.chip input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.chip input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+.ev-row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.ev-row input{margin-bottom:0!important;min-width:0}
+.ev-row input[type=date]{width:150px;flex:none}
+
+.adjust-badge{font-size:11px;font-weight:650;color:#555;background:#f2f2f2;border:1px solid #e2e2e2;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.period-adjust-add{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.period-adjust-add span{font-size:12px;color:var(--muted)}
+.period-adjust-add button{border:1px dashed #ccc;border-radius:7px;padding:4px 8px;font-size:12px;color:#444;background:#fff}
+.period-adjust-add button:hover{background:#f6f6f6}
+</style></head>
+<body>
+<header><div class="topbar"><div class="logo"><div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>Study Blocks</div><nav class="tabs" aria-label="画面切替"><button id="dailyTab" class="active" onclick="setTab('daily')">今日の記録</button><button id="historyTab" onclick="setTab('history')">振り返り</button></nav><button class="small-btn" id="setBtn" onclick="openSettings()">設定</button></div></header>
+<main><div id="storageWarning" class="storage-warning hidden">このブラウザでは保存できません。ページを閉じると記録が消える場合があります。</div>
+<section id="daily"><div class="page-head"><div><div class="eyebrow" id="dateText"></div><h1>勉強チェックリスト</h1></div><div class="date-nav"><button class="icon-btn" aria-label="前の日" onclick="shiftDate(-1)">‹</button><input type="date" id="dateInput" aria-label="日付" onchange="selectDate(this.value)"><button class="icon-btn" id="nextDay" aria-label="次の日" onclick="shiftDate(1)">›</button><button onclick="selectDate(todayKey())">今日</button></div></div>
+<div class="layout"><div><div id="eventsPanel" class="panel events hidden"></div><div class="panel summary"><div class="summary-text"><div class="sub" id="timeHeading">今日の勉強時間</div><div class="total" id="totalTime">0時間00分</div><div class="goal-label" id="goalLabel">目安 9時間 · 90分 × 6枠</div><div id="segments" class="segments" aria-label="各枠の進み具合"></div></div><div class="ring" id="ring"><div class="ring-inner"><strong id="ringCount">0/6</strong><small id="ringLabel">目標枠数</small></div></div></div>
+<div class="schedule-now" id="scheduleNow"><div><p id="nowLabel">現在の時間帯</p><strong id="nowPeriod"></strong></div><div class="now-remaining"><strong id="nowRemaining"></strong><p id="nowDeadline"></p></div></div>
+<div class="section-head"><div><h2>時間帯別チェックリスト</h2><p id="setNote">1枠＝90分</p></div><p id="completeLabel"></p></div><div id="blocks" class="periods"></div></div>
+<aside class="side"><div class="panel timer" id="timerPanel"><h2>集中タイマー</h2><div class="timer-title" id="timerTitle">枠を選んでスタート</div><div class="timer-value" id="timerValue">90:00</div><div class="timer-note" id="timerNote">途中で休憩しても記録は残ります</div><div id="timerSetsRow" class="timer-multi hidden"><label for="timerSets">連続で測る枠数</label><select id="timerSets"></select></div><div class="timer-actions"><button id="timerToggle" class="primary" onclick="toggleTimer()">開始</button><button id="timerStop" class="secondary" onclick="stopTimer()" disabled>終了</button></div>
+<div id="timerCompleted" class="timer-completed hidden" role="status"></div>
+<details class="timer-alerts" id="timerAlerts" open><summary>終了時のお知らせ</summary>
+<div class="alert-row"><input id="alertSound" type="checkbox" checked onchange="changeSound(this.checked)"><label for="alertSound">終了音を鳴らす</label><button type="button" class="small-btn" onclick="testSound()">試聴</button></div>
+<button id="nativeTimer" type="button" class="native-start" onclick="launchNativeTimer()" disabled>iPhoneのタイマーで通知</button>
+<p class="hint" id="nativeHint">バックグラウンドでも鳴らすには、iPhoneの時計アプリを併用してください。</p>
+<details><summary>初回の連携設定</summary><ol><li>「ショートカット」アプリで新規作成し、名前を <strong>Study Blocks Timer</strong> にします。</li><li>「入力から数字を取得」を追加し、入力に「ショートカットの入力」を指定します。</li><li>「タイマーを開始」を追加し、時間に取得した数字を指定して単位を「秒」にします。</li><li>時計アプリでタイマー終了時のサウンドを選び、設定を保存します。</li></ol><button type="button" class="small-btn" onclick="openShortcuts()">ショートカットを開く</button> <button type="button" class="small-btn" onclick="testNativeTimer()">10秒で試す</button><p class="hint">連携ボタンは時計アプリのタイマーを新しく開始します。二重起動を避け、Web側で一時停止・終了・変更した場合は時計側も手動で停止してください。</p></details>
+</details></div>
+<div class="panel"><h2 id="todoHeading">Todo</h2><div class="todo-add"><input id="todoNew" placeholder="やることを追加" maxlength="80" aria-label="Todoを追加"><button class="small-btn" type="button" onclick="addTodo()">追加</button></div><ul id="todoList" class="todo-list"></ul><button id="carryBtn" type="button" class="small-btn carry-all hidden" onclick="carryTodos()">未完了を翌日に繰越</button></div>
+<div class="panel"><h2>メモ</h2><textarea id="memo" class="note" placeholder="自由に書けるメモ" aria-label="メモ" oninput="data.memo=this.value;save()" onblur="flush()"></textarea><p class="hint">自動保存・日付に関係なく共通です。</p></div>
+<div class="panel"><h2 id="goalHeading">今日の目標</h2><div class="goal-row"><label for="goal">目標の枠数</label><select id="goal" onchange="changeGoal(this.value)"></select></div><p class="hint">目標に合わせてBlockが増減します。入力済みの記録は消えません。睡眠や休憩を優先して調整できます。</p></div>
+<div class="panel"><h2 id="noteHeading">今日の振り返り</h2><textarea id="note" class="note" placeholder="できたこと、次にやることなど…" aria-label="今日の振り返り"></textarea><p class="hint">入力内容は自動保存されます。</p></div></aside></div>
+</section>
+<section id="history" class="hidden"><div class="page-head"><div><div class="eyebrow">STUDY LOG</div><h1>振り返り</h1></div></div><div class="history-top"><div class="panel stat"><p>直近7日間の勉強時間</p><strong id="weekTotal">0時間00分</strong></div><div class="panel stat"><p>直近7日間の完了枠</p><strong id="weekBlocks">0枠</strong></div></div><div class="panel"><h2>直近7日間</h2><div class="week-chart" id="weekChart"></div><div class="week-legend" id="weekLegend"></div></div><div class="panel history-list"><h2>勉強内容を検索</h2><div class="search-row"><input id="q" type="search" placeholder="キーワード（内容・教科・振り返り）" oninput="runSearch()" aria-label="キーワード"><select id="qSubject" onchange="runSearch()" aria-label="教科"></select></div><div class="search-row"><label>期間 <input type="date" id="qFrom" onchange="runSearch()"> 〜 <input type="date" id="qTo" onchange="runSearch()"></label><button type="button" class="small-btn" onclick="clearSearch()">クリア</button></div><div id="searchResult"></div></div>
+<div class="panel history-list"><h2>過去の記録</h2><div id="historyList"></div></div></section>
+<footer>記録は同期コードでクラウドに保存され、同じコードを入力した端末で同期されます。</footer></main>
+<dialog id="editor"><form id="editForm"><h2 id="editTitle">勉強内容を編集</h2><div id="editorItems" class="editor-list"></div><button type="button" class="editor-add" onclick="addItem()">＋ 学習内容を追加</button><div class="editor-total"><span>内訳の合計 <strong id="itemTotal">0 / 90分</strong></span><button id="applyTotal" type="button" onclick="applyItemTotal()">記録時間に反映</button></div><div class="editor-error hidden" id="editorError" role="alert"></div><label for="editMinutes">このBlockの実際の勉強時間（分）</label><input id="editMinutes" type="number" min="0" step="1" required><p class="hint">教科別の時間入力は任意です。内訳の時間は二重に集計されません。</p><div class="modal-actions"><button type="button" class="secondary" onclick="document.getElementById('editor').close()">キャンセル</button><button class="primary" type="submit">保存する</button></div></form></dialog><div id="gate" class="gate"><div class="gate-card"><div class="logo"><div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>Study Blocks</div><p id="gateMsg">読み込み中…</p><div id="gateSetup" class="gate-setup hidden"><button class="primary" onclick="cloud.create()">この端末で新しく始める</button><input id="codeIn" placeholder="他の端末の同期コードを入力" autocomplete="off" autocapitalize="off" spellcheck="false" style="padding:11px;border:1px solid var(--line);border-radius:10px;width:100%"><button class="secondary" onclick="cloud.join($('codeIn').value)">コードで接続</button></div></div></div>
+<dialog id="settings"><form id="setForm"><h2>設定</h2><div class="acct"><span>同期コード<br><code id="acctName" style="word-break:break-all;color:var(--ink)"></code></span><span style="display:flex;gap:6px"><button type="button" class="small-btn" onclick="copyCode()">コピー</button><button type="button" class="small-btn" onclick="if(confirm('この端末の同期を解除します。データはクラウドに残ります。'))cloud.logout()">解除</button></span></div>
+<label for="setCount">1日の枠数（最大）</label><input id="setCount" type="number" min="1" max="50" step="1" required>
+<label for="setMin">1枠の時間（分）</label><input id="setMin" type="number" min="1" max="240" step="1" required>
+<p class="hint" style="margin:-6px 0 16px">保存すると今日から反映されます。過去の日の記録は変わりません。タイマー動作中は変更できません。</p>
+<label>教科の選択肢</label><div id="subjList" class="subj-list"></div><div class="subj-add"><input id="subjNew" placeholder="教科を追加（例：化学）" maxlength="20"><button type="button" class="small-btn" onclick="addSubject()">追加</button></div>
+<p class="hint" style="margin:-6px 0 0">教科名の左の丸で色を変更できます（振り返りのグラフに反映）。削除しても過去の記録の教科名は残ります。</p>
+<label style="margin-top:16px">予定（日数カウント）</label><div id="evList"></div><button type="button" class="editor-add" onclick="evDraft.push({name:'',date:''});renderEv()">＋ 予定を追加</button><p class="hint" style="margin:8px 0 16px">今日の記録画面に、予定日までの残り日数が表示されます。</p>
+<div class="modal-actions"><button type="button" class="secondary" onclick="$('settings').close()">キャンセル</button><button class="primary" type="submit">保存する</button></div></form></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),KEY='study-blocks-v1';
+const DEF={subjects:['数学','英語','国語','理科','社会','その他'],setMin:90,setCount:6,colors:{},events:[]};
+const PAL=['#4f7cac','#d9822b','#5b9a6b','#b5547a','#8a6fb3','#c2a33a','#4aa3a3','#9a6b4f','#7a8896','#c25b4a'];
+function subjColor(x){const c=cfg().colors||{};if(c[x])return c[x];if(x==='未分類')return '#bdbdbd';let i=cfg().subjects.indexOf(x);if(i<0){i=0;for(const ch of x)i+=ch.charCodeAt(0)}return PAL[i%PAL.length]}
+function newId(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
+let data={days:{},active:null,settings:{...DEF,subjects:[...DEF.subjects]},lastTimerCompleted:null},ready=false,dirty=new Set(),flushH,holdFinish=0,rt,curUid='',curUser='';
+try{if(localStorage.getItem('study-blocks-sound')==='0')data.timerSound=false}catch(e){}
+function cfg(){return data.settings}
+function resetData(){data={days:{},active:null,settings:{...DEF,subjects:[...DEF.subjects]},lastTimerCompleted:null,memo:'',timerSound:data.timerSound};dirty.clear()}
+function save(){clearTimeout(flushH);flushH=setTimeout(flush,250)}
+function flush(){if(!ready||!window.cloud)return;const days={};dirty.forEach(k=>days[k]=data.days[k]);dirty.clear();window.cloud.push(days,{settings:data.settings,active:data.active,lastTimerCompleted:data.lastTimerCompleted||null,memo:data.memo||''})}
+function remoteTick(){holdFinish=Date.now()+1500;if(!ready)return;clearTimeout(rt);rt=setTimeout(()=>{tab==='daily'?render():renderHistory()},60)}
+window.App={
+ isReady:()=>ready,
+ gate(msg){$('gate').classList.remove('hidden');$('gateMsg').textContent=msg;$('gateSetup').classList.add('hidden')},
+ signedOut(){resetData();ready=false;$('gate').classList.remove('hidden');$('gateMsg').textContent='最初の端末で「新しく始める」を選ぶと同期コードが作られます。2台目以降はそのコードを入力してください。';$('gateSetup').classList.remove('hidden')},
+ signedIn(u){resetData();ready=false;curUid=u.uid;curUser=u.displayName||u.email||'';App.gate('データを読み込み中…')},
+ applyMeta(m){if(m.settings&&Array.isArray(m.settings.subjects))data.settings={...DEF,...m.settings};data.active=m.active||null;data.lastTimerCompleted=m.lastTimerCompleted||null;if(typeof m.memo==='string')data.memo=m.memo;const me=$('memo');if(me&&document.activeElement!==me)me.value=data.memo||'';remoteTick()},
+ applyDay(k,d){if(d)data.days[k]=d;else delete data.days[k];remoteTick()},
+ start(){if(ready)return;ready=true;const L=curUid&&!localStorage.getItem(KEY+'-m-'+curUid)?localLegacy():null;if(L&&!Object.keys(data.days).length&&!data.active){data.days=L.days;data.active=L.active||null;Object.keys(L.days).forEach(k=>dirty.add(k));try{localStorage.setItem(KEY+'-m-'+curUid,'1')}catch(e){}save();notify('このブラウザの記録をクラウドに移行しました')}$('gate').classList.add('hidden');finishIfNeeded();render()},
+ error(e){console.error(e);notify('同期エラー：'+(e.code||e.message))}
+};
+function copyCode(){try{navigator.clipboard.writeText(curUser).then(()=>notify('同期コードをコピーしました'))}catch(e){notify('コピーできませんでした')}}
+function localLegacy(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&x.days&&Object.keys(x.days).length?x:null}catch(e){return null}}
+setTimeout(()=>{if(!window.cloud)App.gate('Firebaseに接続できません。ネットワークと設定を確認してください。')},10000);
+function keyFor(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayKey(){return keyFor(new Date())}
+function dateObj(k){return new Date(k+'T12:00:00')}
+function offset(k,n){const d=dateObj(k);d.setDate(d.getDate()+n);return keyFor(d)}
+function defAssign(n){return Array.from({length:n},(_,i)=>Math.min(2,Math.floor(i*3/n)))}
+function blank(){const n=cfg().setCount,a=defAssign(n);return{goal:n,setMin:cfg().setMin,maxSets:n,periodGoals:spreadGoal(n,{blocks:a,periodAssignments:a,maxSets:n}),periodAssignments:a,note:'',blocks:Array.from({length:n},()=>({subject:'',task:'',seconds:0}))}}
+function SETM(k){return day(k).setMin||90}
+function SET(k){return SETM(k)*60}
+function blockSec(k,i){const b=day(k).blocks[i];return b&&b.adjustMinutes?Math.max(1,Number(b.adjustMinutes))*60:SET(k)}
+function blockMin(k,i){return Math.round(blockSec(k,i)/60)}
+function MAXS(d){return d.maxSets||6}
+const ADJUST_PRESETS=[1,3,5,10];
+function addAdjustBlock(j,mins){const m=Math.max(1,Math.min(120,Math.round(Number(mins)||5)));const d=ensure(selected);const idx=d.blocks.length;d.blocks.push({subject:'',task:'時間調整',seconds:0,carryFrom:null,isAdjustment:true,adjustMinutes:m});d.periodAssignments=assignments(d).slice();d.periodAssignments[idx]=j;save();render();notify(PERIODS[j].name+'に'+m+'分の調整Blockを追加しました')}
+function addCustomAdjustBlock(j){const raw=prompt('追加する調整Blockの時間（分・1〜120）を入力してください','5');if(raw===null)return;const m=Number(raw);if(!Number.isFinite(m)||m<1||m>120){notify('1〜120の数字で入力してください');return}addAdjustBlock(j,m)}
+function removeAdjustBlock(i){if(!confirm('この調整Blockを削除しますか？'))return;const d=ensure(selected);if(activeIs(selected,i)){warnNativeStop(data.active);settle();data.active=null}else if(data.active&&data.active.date===selected&&data.active.index>i){data.active.index--}d.blocks.splice(i,1);d.periodAssignments=assignments(d).slice();d.periodAssignments.splice(i,1);save();render();notify('調整Blockを削除しました')}
+function day(k){return data.days[k]||blank()}
+function ensure(k){dirty.add(k);return data.days[k]||(data.days[k]=blank())}
+let selected=todayKey(),lastToday=selected,tab='daily',editing=0,editInitialMinutes=0,editDraft=[],toastHandle;
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function elapsed(k,i){const b=day(k).blocks[i],a=data.active;if(!b)return 0;return Math.max(0,Math.min(blockSec(k,i),b.seconds+(a&&a.date===k&&a.index===i&&a.started?Math.max(0,Math.floor((Date.now()-a.started)/1000)):0)))}
+function totals(k){return day(k).blocks.reduce((acc,b,i)=>{let s=elapsed(k,i);acc.seconds+=s;if(!b.isAdjustment&&s>=blockSec(k,i))acc.done++;return acc},{seconds:0,done:0})}
+const PERIODS=[{name:'午前',start:6,end:12},{name:'午後',start:12,end:18},{name:'夜',start:18,end:24}];
+function assignments(d){return Array.isArray(d.periodAssignments)&&d.periodAssignments.length===d.blocks.length?d.periodAssignments:d.blocks.map((_,i)=>Math.min(2,Math.floor(i/2)))}
+function periodIndices(d,j){return assignments(d).flatMap((p,i)=>p===j?[i]:[])}
+function studyItems(b){if(Array.isArray(b.items))return b.items;return b.subject||b.task?[{subject:b.subject||'',task:b.task||'',minutes:null}]:[]}
+function hasContents(b){return studyItems(b).some(it=>it.subject||it.task||it.minutes!==null&&it.minutes!==undefined)}
+function orderOf(k){return [0,1,2].flatMap(j=>visibleIndices(k,j))}
+function planAfter(k,i,n){const o=orderOf(k),p=o.indexOf(i);return o.slice(p+1).filter(x=>elapsed(k,x)<blockSec(k,x)).slice(0,n)}
+function availFrom(k,i){const o=orderOf(k),p=o.indexOf(i);return o.slice(p<0?0:p).filter(x=>elapsed(k,x)<blockSec(k,x)).length}
+function runRemaining(a){return blockSec(a.date,a.index)-elapsed(a.date,a.index)+planAfter(a.date,a.index,(a.left||1)-1).reduce((t,x)=>t+blockSec(a.date,x)-elapsed(a.date,x),0)}
+function activeIs(k,i){return data.active&&data.active.date===k&&data.active.index===i}
+function hasRecord(k,i){let b=day(k).blocks[i];return elapsed(k,i)>0||activeIs(k,i)||hasContents(b)}
+function priority(k,i){const b=day(k).blocks[i];return elapsed(k,i)>=blockSec(k,i)?4:activeIs(k,i)?3:elapsed(k,i)>0?2:(b&&b.isAdjustment)?2:hasContents(b)?1:0}
+function visibleIndices(k,j){let d=day(k);const all=periodIndices(d,j);const adj=all.filter(i=>d.blocks[i]&&d.blocks[i].isAdjustment);const norm=all.filter(i=>!(d.blocks[i]&&d.blocks[i].isAdjustment)).sort((a,b)=>priority(k,b)-priority(k,a)||a-b).slice(0,goalsFor(d)[j]);return [...norm,...adj].sort((a,b)=>a-b)}
+function extraIndices(k,j){let main=visibleIndices(k,j);return periodIndices(day(k),j).filter(i=>!main.includes(i)&&hasRecord(k,i))}
+function displayNumber(k,i){const d=day(k);if(d.blocks[i]&&d.blocks[i].isAdjustment)return '+';let ids=[0,1,2].flatMap(j=>visibleIndices(k,j).filter(x=>!(d.blocks[x]&&d.blocks[x].isAdjustment)));let n=ids.indexOf(i);if(n<0){let extras=[0,1,2].flatMap(j=>extraIndices(k,j).filter(x=>!(d.blocks[x]&&d.blocks[x].isAdjustment)));n=ids.length+extras.indexOf(i)}return String(n+1).padStart(2,'0')}
+function ensureCapacity(k,d,goals){d.periodAssignments=assignments(d).slice();for(let j=0;j<3;j++){while(periodIndices(d,j).length<goals[j]){let donor=-1;for(let a=0;a<3&&donor<0;a++){if(a===j||periodIndices(d,a).length<=goals[a])continue;donor=periodIndices(d,a).find(i=>!hasRecord(k,i))??-1}if(donor>=0){d.periodAssignments[donor]=j;d.blocks[donor].carryFrom=null}else{d.blocks.push({subject:'',task:'',seconds:0,carryFrom:null});d.periodAssignments.push(j)}}}}
+function carryOrigin(d,i){let b=d.blocks[i];if(Object.prototype.hasOwnProperty.call(b,'carryFrom'))return b.carryFrom;let origin=Math.floor(i/2);return origin<3&&assignments(d)[i]!==origin?origin:null}
+function cardContents(b){let items=studyItems(b);if(!items.length)return '<div class="task empty">勉強内容を設定</div><span class="subject">教科未設定</span>';return '<div class="study-items">'+items.map(it=>'<div class="study-item"><span class="subject">'+esc(it.subject||'教科未設定')+'</span><span class="study-item-text">'+esc(it.task||'')+'</span>'+(it.minutes!=null?'<span class="study-item-min">'+Number(it.minutes)+'分</span>':'')+'</div>').join('')+'</div>'}
+function spreadGoal(g,d){g=Math.max(0,Math.min(d&&d.maxSets||6,Number(g)||0));let out=[0,0,0],caps=d?[0,1,2].map(j=>periodIndices(d,j).length):[2,2,2];while(g>0){let progress=false;for(let j=0;j<3&&g>0;j++){if(out[j]<caps[j]){out[j]++;g--;progress=true}}if(!progress)break}return out}
+function goalsFor(d){return Array.isArray(d.periodGoals)&&d.periodGoals.length===3?d.periodGoals:spreadGoal(d.goal,d)}
+function periodDone(k,j){const d=day(k);return periodIndices(d,j).filter(i=>!(d.blocks[i]&&d.blocks[i].isAdjustment)&&elapsed(k,i)>=blockSec(k,i)).length}
+function periodSeconds(k,j){return periodIndices(day(k),j).reduce((sum,i)=>sum+elapsed(k,i),0)}
+function canAdjust(k,j,now=new Date()){return k<todayKey()||k===todayKey()&&now.getHours()>=PERIODS[j].end}
+function carryForward(j){let d=ensure(selected),goals=goalsFor(d).slice(),done=periodDone(selected,j),left=Math.max(0,goals[j]-done);if(j>=2||!canAdjust(selected,j)||!left)return;let move=visibleIndices(selected,j).filter(i=>!(d.blocks[i]&&d.blocks[i].isAdjustment)&&elapsed(selected,i)<blockSec(selected,i)).sort((a,b)=>elapsed(selected,b)-elapsed(selected,a)||Number(hasContents(d.blocks[b]))-Number(hasContents(d.blocks[a]))).slice(0,left);if(!move.length)return;d.periodAssignments=assignments(d).slice();move.forEach(i=>{d.blocks[i].carryFrom=carryOrigin(d,i)??j;d.periodAssignments[i]=j+1});goals[j]-=move.length;goals[j+1]+=move.length;d.periodGoals=goals;d.goal=goals.reduce((a,b)=>a+b,0);save();render();notify(PERIODS[j+1].name+'に'+move.length+'枠繰り越しました')}
+function reducePeriod(j){let d=ensure(selected),goals=goalsFor(d).slice(),done=periodDone(selected,j),left=Math.max(0,goals[j]-done);if(!canAdjust(selected,j)||!left)return;goals[j]=done;d.periodGoals=goals;d.goal=goals.reduce((a,b)=>a+b,0);save();render();notify('今日の目標を'+left+'枠減らしました')}
+function currentPeriod(now=new Date()){return PERIODS.findIndex(p=>now.getHours()>=p.start&&now.getHours()<p.end)}
+function timeToEnd(p,now){const end=new Date(now);end.setHours(p.end,0,0,0);let m=Math.max(0,Math.ceil((end-now)/60000));return Math.floor(m/60)+'時間'+String(m%60).padStart(2,'0')+'分'}
+function timeLabel(p){return String(p.start).padStart(2,'0')+':00–'+String(p.end).padStart(2,'0')+':00'}
+function changePeriodGoal(j,g){let d=ensure(selected);d.periodGoals=goalsFor(d).slice();let other=d.periodGoals.reduce((sum,n,i)=>sum+(i===j?0:n),0);d.periodGoals[j]=Math.max(0,Math.min(MAXS(d)-other,Number(g)));d.goal=d.periodGoals.reduce((a,b)=>a+b,0);ensureCapacity(selected,d,d.periodGoals);save();render()}
+function nextBlock(k){let d=day(k),now=new Date();if(k!==todayKey())return [0,1,2].flatMap(j=>visibleIndices(k,j)).find(i=>elapsed(k,i)<blockSec(k,i))??-1;let j=currentPeriod(now);if(j<0||periodDone(k,j)>=goalsFor(d)[j])return -1;return visibleIndices(k,j).find(i=>elapsed(k,i)<blockSec(k,i))??-1}
+function periodHTML(cards,d){let goals=goalsFor(d);return PERIODS.map((p,j)=>'<section class="period" id="period'+j+'"><div class="period-heading"><div class="period-title"><h3>'+p.name+'</h3><span>'+timeLabel(p)+'</span></div><span class="period-status" id="periodStatus'+j+'"></span></div><div class="period-progress"><div><strong id="periodProgress'+j+'"></strong><div class="left" id="periodLeft'+j+'"></div></div><label><span class="left">目標 </span><select id="periodGoal'+j+'" aria-label="'+p.name+'の目標枠数" onchange="changePeriodGoal('+j+',this.value)">'+Array.from({length:MAXS(d)+1-(d.goal-goals[j])},(_,n)=>n).map(n=>'<option value="'+n+'" '+(n===goals[j]?'selected':'')+'>'+n+'枠</option>').join('')+'</select></label></div><div class="blocks">'+(visibleIndices(selected,j).map(i=>cards[i]).join('')||'<p class="empty-period">この時間帯の目標はありません。</p>')+'</div>'+(extraIndices(selected,j).length?'<details class="extra-records" '+(extraIndices(selected,j).some(i=>activeIs(selected,i))?'open':'')+'><summary>目標外の記録 · '+extraIndices(selected,j).length+'枠（保存済み）</summary><div class="blocks">'+extraIndices(selected,j).map(i=>cards[i]).join('')+'</div></details>':'')+'<div class="period-adjust-add"><span>調整Block追加:</span>'+ADJUST_PRESETS.map(m=>'<button type="button" onclick="addAdjustBlock('+j+','+m+')">+'+m+'分</button>').join('')+'<button type="button" onclick="addCustomAdjustBlock('+j+')">+指定</button></div><div class="carry-actions hidden" id="carryActions'+j+'">'+(j<2?'<button type="button" class="carry-btn" id="carryBtn'+j+'" onclick="carryForward('+j+')"></button>':'')+'<button type="button" id="reduceBtn'+j+'" onclick="reducePeriod('+j+')"></button></div></section>').join('')}
+function updatePeriods(){let d=day(selected),goals=goalsFor(d),isToday=selected===todayKey(),now=new Date(),j=currentPeriod(now);$('scheduleNow').classList.toggle('hidden',!isToday);if(isToday){if(j<0){$('nowLabel').textContent='00:00–06:00';$('nowPeriod').textContent='休息の時間';$('nowRemaining').textContent='—';$('nowDeadline').textContent='次の時間帯 06:00'}else{let p=PERIODS[j],left=Math.max(0,goals[j]-periodDone(selected,j));$('nowLabel').textContent='現在の時間帯';$('nowPeriod').textContent=p.name+' · '+timeLabel(p);$('nowRemaining').textContent=goals[j]===0?'目標なし':left?'あと'+left+'枠':'目標達成';$('nowDeadline').textContent=String(p.end).padStart(2,'0')+':00まで '+timeToEnd(p,now)}}
+PERIODS.forEach((p,i)=>{let done=periodDone(selected,i),goal=goals[i],left=Math.max(0,goal-done),current=isToday&&i===j;let el=$('period'+i);if(!el)return;el.classList.toggle('current',current);el.classList.toggle('complete',goal>0&&done>=goal);$('periodStatus'+i).textContent=!isToday?'記録':current?'現在':now.getHours()<p.start?'開始前':'終了';$('periodProgress'+i).textContent=done+' / '+goal+' 枠完了';$('periodLeft'+i).textContent=format(periodSeconds(selected,i))+' 記録済み'+(goal===0?' · 目標なし':left===0?' · 目標達成':' · あと'+left+'枠');let input=$('periodGoal'+i);if(input.value!==String(goal))input.value=goal;let show=canAdjust(selected,i,now)&&left>0;$('carryActions'+i).classList.toggle('hidden',!show);if(show){if(i<2)$('carryBtn'+i).textContent=PERIODS[i+1].name+'に'+left+'枠繰り越す';$('reduceBtn'+i).textContent='目標を'+left+'枠減らす'}})}
+function format(s){let m=Math.floor(s/60);return Math.floor(m/60)+'時間'+String(m%60).padStart(2,'0')+'分'}
+function clock(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastHandle);toastHandle=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+let audioContext=null;
+function soundEnabled(){return data.timerSound!==false}
+function unlockAudio(){if(!soundEnabled())return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;if(!audioContext)audioContext=new Audio();if(audioContext.state!=='running')audioContext.resume().catch(()=>{})}catch(e){}}
+function playCompletionSound(){if(!soundEnabled()||!audioContext||audioContext.state!=='running')return false;try{const t=audioContext.currentTime;[660,880,990].forEach((hz,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain(),start=t+i*.23;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,start);g.gain.exponentialRampToValueAtTime(.18,start+.025);g.gain.exponentialRampToValueAtTime(.001,start+.19);o.connect(g);g.connect(audioContext.destination);o.start(start);o.stop(start+.2)});return true}catch(e){return false}}
+function changeSound(value){data.timerSound=value;try{localStorage.setItem('study-blocks-sound',value?'1':'0')}catch(e){}if(value)unlockAudio()}
+async function testSound(){if(!soundEnabled()){changeSound(true);$('alertSound').checked=true}unlockAudio();try{if(audioContext&&audioContext.state!=='running')await audioContext.resume()}catch(e){}if(!playCompletionSound())notify('音を再生できませんでした。端末の音量や設定を確認してください')}
+function isAppleMobile(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function shortcutURL(seconds){return 'shortcuts://run-shortcut?name='+encodeURIComponent('Study Blocks Timer')+'&input=text&text='+encodeURIComponent(String(seconds))}
+function openShortcuts(){location.href='shortcuts://'}
+function testNativeTimer(){if(!isAppleMobile()){notify('iPhone・iPadでお試しください');return}location.href=shortcutURL(10)}
+function launchNativeTimer(){let a=data.active;if(!a||!a.started||!isAppleMobile())return;let remaining=runRemaining(a);if(remaining<=0){refreshTimer();return}if(a.nativeRequestedAt&&!confirm('時計アプリに既存のタイマーがある場合は、先に停止してください。新しいタイマーを起動しますか？'))return;a.nativeRequestedAt=Date.now();save();renderTimer();location.href=shortcutURL(remaining)}
+function renderAlertStatus(){let a=data.active;let supported=isAppleMobile();$('alertSound').checked=soundEnabled();$('nativeTimer').disabled=!supported||!a||!a.started||elapsed(a.date,a.index)>=blockSec(a.date,a.index);$('nativeTimer').textContent=a&&a.nativeRequestedAt?'iPhoneタイマーを再起動':'iPhoneのタイマーで通知';$('nativeHint').textContent=!supported?'iPhone・iPadのホーム画面から利用できます。':a&&a.nativeRequestedAt?'時計アプリでタイマーの起動を確認してください。停止・再開時は時計側も調整してください。':a&&a.started?'タップすると残り時間を時計アプリへ渡します。初回のみ下の連携設定が必要です。':'勉強タイマーを開始すると、iPhone標準タイマーへ残り時間を渡せます。';const completed=data.lastTimerCompleted;$('timerCompleted').classList.toggle('hidden',!completed||!!a);if(completed)$('timerCompleted').textContent=(completed.sets>1?completed.sets+'枠連続のタイマーが終了しました（最後は Block '+completed.block+'）。':'Block '+completed.block+' のタイマーが終了しました。')}
+function warnNativeStop(a){if(a&&a.nativeRequestedAt){notify('時計アプリのタイマーも停止してください');return true}return false}
+function settle(){let a=data.active;if(!a)return;ensure(a.date).blocks[a.index].seconds=elapsed(a.date,a.index);a.started=null;save()}
+function finishIfNeeded(){if(Date.now()<holdFinish)return false;let a=data.active,c=0,last=null,played=!!(a&&a.started),total=a?a.total||1:1;
+while(a&&elapsed(a.date,a.index)>=blockSec(a.date,a.index)){const b=ensure(a.date).blocks[a.index],S=blockSec(a.date,a.index),at=a.started?a.started+(S-b.seconds)*1000:null;last=displayNumber(a.date,a.index);b.seconds=S;c++;const nx=(a.left||1)>1?planAfter(a.date,a.index,1)[0]:undefined;if(nx==null){data.active=null;a=null}else{a.index=nx;a.left--;if(a.started)a.started=at;delete a.nativeRequestedAt}}
+if(!c)return false;if(!a)data.lastTimerCompleted={block:last,sets:total,at:Date.now()};save();if(played)playCompletionSound();notify(a?c+'枠が完了しました。次の枠に進みました':(c>1?c+'枠':'1枠')+'の記録が完了しました！');return true}
+function selectDate(k){if(!k||k>todayKey())return;selected=k;setTab('daily')}
+function shiftDate(n){selectDate(offset(selected,n))}
+function setTab(t){tab=t;$('daily').classList.toggle('hidden',t!=='daily');$('history').classList.toggle('hidden',t!=='history');$('dailyTab').classList.toggle('active',t==='daily');$('historyTab').classList.toggle('active',t==='history');if(t==='daily')render();else renderHistory()}
+function updateSummary(){let d=day(selected),t=totals(selected);$('totalTime').textContent=format(t.seconds);$('goalLabel').textContent='目安 '+format(d.goal*SET(selected)).replace('00分','')+' · '+SETM(selected)+'分 × '+d.goal+'枠';$('setNote').textContent='1枠＝'+SETM(selected)+'分';$('ringCount').textContent=d.goal?t.done+'/'+d.goal:String(t.done);$('ringLabel').textContent=d.goal?'目標枠数':'完了枠数';$('ring').style.setProperty('--p',(d.goal?Math.min(100,t.done/d.goal*100):0)+'%');$('completeLabel').textContent=d.goal?t.done+' / '+d.goal+' 完了':t.done+'枠記録済み';const planned=[0,1,2].flatMap(j=>visibleIndices(selected,j).filter(i=>!(d.blocks[i]&&d.blocks[i].isAdjustment)));$('segments').classList.toggle('hidden',!planned.length);$('segments').style.gridTemplateColumns='repeat('+Math.max(1,planned.length)+',1fr)';$('segments').innerHTML=planned.map(i=>'<div class="segment"><i style="width:'+elapsed(selected,i)/54+'%"></i></div>').join('');d.blocks.forEach((b,i)=>{let s=elapsed(selected,i);let v=$('bt'+i),bar=$('bar'+i);if(v)v.textContent=Math.floor(s/60)+' / '+blockMin(selected,i)+'分';if(bar)bar.style.width=s/(blockSec(selected,i)/100)+'%'});updatePeriods()}
+function render(){let d=day(selected),isToday=selected===todayKey();$('timeHeading').textContent=isToday?'今日の勉強時間':'この日の勉強時間';$('goalHeading').textContent=isToday?'今日の目標':'この日の目標';$('noteHeading').textContent=isToday?'今日の振り返り':'この日の振り返り';$('dateText').textContent=dateObj(selected).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});renderTodos();renderEvents();if(document.activeElement!==$('memo'))$('memo').value=data.memo||'';$('dateInput').value=selected;$('dateInput').max=todayKey();$('nextDay').disabled=selected===todayKey();$('goal').innerHTML=Array.from({length:MAXS(d)+1},(_,n)=>'<option value="'+n+'">'+(n?n+'枠 · '+format(n*SET(selected)).replace('00分',''):'0枠 · 休息日')+'</option>').join('');$('goal').value=d.goal;if(document.activeElement!==$('note'))$('note').value=d.note;const cards=d.blocks.map((b,i)=>{let s=elapsed(selected,i),bs=blockSec(selected,i),done=s>=bs,a=data.active,active=a&&a.date===selected&&a.index===i,isAdj=!!b.isAdjustment;return '<article class="block '+(done?'done':active?'running':'')+'"><div class="block-top"><button class="check" aria-label="枠 '+(i+1)+(done?'のチェックを外す':'を完了')+'" aria-pressed="'+done+'" onclick="check('+i+')">'+(done?'✓':'')+'</button><div class="blockname">Block '+displayNumber(selected,i)+(isAdj?' <span class="adjust-badge">調整 '+blockMin(selected,i)+'分</span>':'')+'</div>'+(isAdj?'<button class="edit" onclick="removeAdjustBlock('+i+')">削除</button>':'')+'<button class="edit" onclick="edit('+i+')">編集</button></div>'+cardContents(b)+(carryOrigin(d,i)!=null?'<span class="carry-tag">'+PERIODS[carryOrigin(d,i)].name+'から繰り越し</span>':'')+'<div class="block-bottom"><span class="block-time" id="bt'+i+'"></span><button class="start" onclick="startBlock('+i+')" '+(done?'disabled':'')+'>'+ (done?'完了':active?(a.started?'一時停止':'再開'):'開始')+'</button></div><div class="minibar"><i id="bar'+i+'"></i></div></article>'});$('blocks').innerHTML=periodHTML(cards,d);updateSummary();renderTimer()}
+function check(i){let b=ensure(selected).blocks[i];if(data.active&&data.active.date===selected&&data.active.index===i){warnNativeStop(data.active);settle();data.active=null}const bs=blockSec(selected,i);if(b.seconds>=bs){b.seconds=b.beforeCheck||0;delete b.beforeCheck}else{b.beforeCheck=b.seconds;b.seconds=bs}save();render()}
+function startBlock(i){if(elapsed(selected,i)>=blockSec(selected,i))return;let a=data.active;if(a&&a.date===selected&&a.index===i){toggleTimer();return}if(a){warnNativeStop(a);settle()}unlockAudio();delete data.lastTimerCompleted;ensure(selected);const n=$('timerSetsRow').classList.contains('hidden')?1:Math.max(1,Math.min(Number($('timerSets').value)||1,availFrom(selected,i)));data.active={date:selected,index:i,started:Date.now(),left:n,total:n};save();render();if(innerWidth<780)$('timerPanel').scrollIntoView({behavior:'smooth',block:'center'})}
+function toggleTimer(){let a=data.active;if(a){if(a.started){warnNativeStop(a);settle();delete a.nativeRequestedAt;save()}else{unlockAudio();a.started=Date.now();save()}render()}else{const i=nextBlock(selected);if(i>=0)startBlock(i)}}
+function stopTimer(){if(!data.active)return;let native=!!data.active.nativeRequestedAt;settle();data.active=null;save();render();notify(native?'記録を保存しました。時計アプリのタイマーも停止してください':'勉強時間を保存しました')}
+function renderTimer(){let a=data.active,d=day(selected),i=nextBlock(selected);$('timerTitle').textContent=a?(a.date===selected?'':' '+a.date+' · ')+'Block '+displayNumber(a.date,a.index)+(studyItems(day(a.date).blocks[a.index]).some(it=>it.subject)?' · '+[...new Set(studyItems(day(a.date).blocks[a.index]).map(it=>it.subject).filter(Boolean))].join(' / '):''):i>=0?'次の枠：Block '+displayNumber(selected,i):(selected===todayKey()&&currentPeriod()<0?'休息の時間':'枠を選んでスタート');$('timerValue').textContent=a?clock(blockSec(a.date,a.index)-elapsed(a.date,a.index)):i>=0?clock(blockSec(selected,i)-elapsed(selected,i)):'00:00';$('timerNote').textContent=a?(a.started?'勉強中 · 途中で一時停止できます':'一時停止中 · 時間は保存されています'):'途中で休憩しても記録は残ります';$('timerToggle').textContent=a?(a.started?'一時停止':'再開'):'開始';$('timerToggle').disabled=!a&&i<0;$('timerStop').disabled=!a;
+if(a&&(a.total||1)>1){$('timerTitle').textContent+=' · '+(a.total-a.left+1)+'/'+a.total+'枠目';$('timerNote').textContent+=' · 全体の残り '+format(runRemaining(a))}
+$('timerSetsRow').classList.toggle('hidden',!!a||i<0);if(!a&&i>=0){const av=Math.min(MAXS(d),availFrom(selected,i)),key=av+'|'+SET(selected),sel=$('timerSets');if(sel.dataset.key!==key){const cur=Number(sel.value)||1;sel.innerHTML=Array.from({length:av},(_,n)=>'<option value="'+(n+1)+'">'+(n+1)+'枠 · '+format((n+1)*SET(selected)).replace('00分','')+'</option>').join('');sel.value=cur<=av?cur:1;sel.dataset.key=key}}
+renderAlertStatus()}
+function SUBJ(){return cfg().subjects}
+function emptyItem(){return{subject:'',task:'',minutes:null}}
+function renderEditorItems(){const root=$('editorItems');root.innerHTML=editDraft.map((it,i)=>'<div class="editor-item"><div class="editor-item-head"><span>学習内容 '+(i+1)+'</span><button type="button" onclick="removeItem('+i+')" aria-label="学習内容 '+(i+1)+' を削除">削除</button></div><label for="itemTask'+i+'">内容</label><input id="itemTask'+i+'" data-index="'+i+'" data-field="task" value="'+esc(it.task)+'" placeholder="例：平方根の応用問題" maxlength="120"><div class="editor-fields"><div><label for="itemSubject'+i+'">教科</label><select id="itemSubject'+i+'" data-index="'+i+'" data-field="subject"><option value="">未設定</option>'+[...new Set([...SUBJ(),...(it.subject?[it.subject]:[])])].map(sub=>'<option '+(sub===it.subject?'selected':'')+'>'+esc(sub)+'</option>').join('')+'</select></div><div><label for="itemMinutes'+i+'">時間（任意）</label><input id="itemMinutes'+i+'" data-index="'+i+'" data-field="minutes" type="number" min="0" max="'+blockMin(selected,editing)+'" step="1" placeholder="分" value="'+(it.minutes??'')+'"></div></div></div>').join('');updateItemTotal()}
+function itemTotal(){return editDraft.reduce((sum,it)=>sum+(Number(it.minutes)||0),0)}
+function updateItemTotal(){const maxM=blockMin(selected,editing);let total=itemTotal();$('itemTotal').textContent=total+' / '+maxM+'分';$('applyTotal').disabled=total>maxM||!editDraft.some(it=>it.minutes!==null);$('editorError').textContent=total>maxM?'学習内容の時間の合計は'+maxM+'分以内にしてください。':'';$('editorError').classList.toggle('hidden',total<=maxM)}
+function addItem(){editDraft.push(emptyItem());renderEditorItems();$('itemTask'+(editDraft.length-1)).focus()}
+function removeItem(i){editDraft.splice(i,1);if(!editDraft.length)editDraft.push(emptyItem());renderEditorItems()}
+function applyItemTotal(){let total=itemTotal();if(total<=blockMin(selected,editing))$('editMinutes').value=total}
+$('editorItems').addEventListener('input',e=>{let field=e.target.dataset.field,i=Number(e.target.dataset.index);if(!field||!editDraft[i])return;editDraft[i][field]=field==='minutes'?(e.target.value===''?null:Number(e.target.value)):e.target.value;updateItemTotal()})
+$('editorItems').addEventListener('change',e=>{let field=e.target.dataset.field,i=Number(e.target.dataset.index);if(field==='subject'&&editDraft[i])editDraft[i].subject=e.target.value})
+function edit(i){editing=i;let b=day(selected).blocks[i];editDraft=studyItems(b).map(it=>({...it}));if(!editDraft.length)editDraft.push(emptyItem());$('editTitle').textContent='Block '+displayNumber(selected,i)+' を編集';editInitialMinutes=Math.floor(elapsed(selected,i)/60);$('editMinutes').value=editInitialMinutes;$('editMinutes').max=blockMin(selected,editing);renderEditorItems();$('editor').showModal()}
+$('editForm').addEventListener('submit',e=>{e.preventDefault();const maxM=blockMin(selected,editing);if(itemTotal()>maxM||editDraft.some(it=>it.minutes!=null&&(!Number.isInteger(it.minutes)||it.minutes<0||it.minutes>maxM))){updateItemTotal();return}let b=ensure(selected).blocks[editing],a=data.active;b.items=editDraft.map(it=>({subject:it.subject,task:it.task.trim(),minutes:it.minutes})).filter(it=>it.subject||it.task||it.minutes!=null);b.subject=b.items[0]?.subject||'';b.task=b.items[0]?.task||'';let m=Number($('editMinutes').value);if(m!==editInitialMinutes){if(activeIs(selected,editing)){warnNativeStop(data.active);settle();delete data.active.nativeRequestedAt}b.seconds=m*60;delete b.beforeCheck;if(activeIs(selected,editing)&&b.seconds>=blockSec(selected,editing))data.active=null}save();$('editor').close();render()})
+function changeGoal(g){let d=ensure(selected);d.goal=Number(g);d.periodGoals=spreadGoal(d.goal,d);ensureCapacity(selected,d,d.periodGoals);save();render()}
+$('note').addEventListener('input',()=>{ensure(selected).note=$('note').value;save()})
+function attrib(k,i){const b=day(k).blocks[i],s=elapsed(k,i),its=studyItems(b);let used=0;const r=its.map(it=>{const m=Math.min(s-used,Math.max(0,Number(it.minutes)||0)*60);used+=m;return m});const free=its.map((it,j)=>Number(it.minutes)>0?-1:j).filter(j=>j>=0),rest=s-used;if(rest>0&&free.length)free.forEach(j=>r[j]+=rest/free.length);return{r,its,rest:free.length?0:rest}}
+function subjSeconds(k){const out={},add=(x,v)=>{if(v>0)out[x]=(out[x]||0)+v};day(k).blocks.forEach((b,i)=>{const at=attrib(k,i);at.its.forEach((it,j)=>add(it.subject||'未分類',at.r[j]));add('未分類',at.rest)});return out}
+function renderHistory(){fillSubjectFilter();runSearch();let days=Array.from({length:7},(_,i)=>offset(todayKey(),i-6)),sum=0,done=0;days.forEach(k=>{let t=totals(k);sum+=t.seconds;done+=t.done});$('weekTotal').textContent=format(sum);$('weekBlocks').textContent=done+'枠';const per=days.map(k=>subjSeconds(k)),mx=Math.max(32400,...days.map(k=>totals(k).seconds)),agg={};
+$('weekChart').innerHTML=days.map((k,n)=>{let t=totals(k),sp=per[n];Object.entries(sp).forEach(([x,v])=>agg[x]=(agg[x]||0)+v);const segs=Object.entries(sp).sort((a,b)=>b[1]-a[1]).map(([x,v])=>'<i title="'+esc(x)+' '+format(Math.round(v))+'" style="flex:'+v+';background:'+subjColor(x)+'"></i>').join('');return '<button class="day-col '+(k===todayKey()?'today':'')+'" onclick="selectDate(\''+k+'\')" aria-label="'+k+' '+format(t.seconds)+'"><strong>'+(t.seconds?Math.round(t.seconds/360)/10+'h':'0h')+'</strong><div class="bar-area"><div class="bar stack" style="height:'+Math.max(2,Math.min(100,t.seconds/mx*100))+'%">'+segs+'</div></div><span>'+dateObj(k).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'</span></button>'}).join('');
+$('weekLegend').innerHTML=Object.entries(agg).sort((a,b)=>b[1]-a[1]).map(([x,v])=>'<span class="lg"><i style="background:'+subjColor(x)+'"></i>'+esc(x)+' <b>'+format(Math.round(v))+'</b></span>').join('')||'<span>教科を入力すると色分けされます</span>';
+let keys=Object.keys(data.days).filter(k=>{let d=day(k);return totals(k).seconds||d.note||d.blocks.some(hasContents)}).sort().reverse();$('historyList').innerHTML=keys.length?keys.map(k=>{let t=totals(k);return '<button class="hist-row" onclick="selectDate(\''+k+'\')"><div><strong>'+dateObj(k).toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})+'</strong><span>'+t.done+'枠完了'+(day(k).note?' · メモあり':'')+'</span></div><strong>'+format(t.seconds)+'</strong></button>'}).join(''):'<p class="empty-history">勉強を記録すると、ここに表示されます。</p>'}
+
+let subjDraft=[],colDraft={},evDraft=[];
+function openSettings(){subjDraft=[...cfg().subjects];colDraft={};subjDraft.forEach(x=>colDraft[x]=subjColor(x));evDraft=(cfg().events||[]).map(e=>({...e}));$('setCount').value=cfg().setCount;$('setMin').value=cfg().setMin;$('acctName').textContent=curUser;renderSubj();renderEv();$('settings').showModal()}
+function renderSubj(){$('subjList').innerHTML=subjDraft.map((x,i)=>'<span class="chip"><input type="color" value="'+colDraft[x]+'" onchange="colDraft[subjDraft['+i+']]=this.value" aria-label="'+esc(x)+'の色">'+esc(x)+'<button type="button" onclick="delSubject('+i+')" aria-label="'+esc(x)+'を削除">✕</button></span>').join('')||'<span class="hint">教科がありません</span>'}
+function addSubject(){const v=$('subjNew').value.trim();if(!v)return;if(!subjDraft.includes(v)){subjDraft.push(v);colDraft[v]=(cfg().colors&&cfg().colors[v])||PAL[(subjDraft.length-1)%PAL.length]}$('subjNew').value='';renderSubj()}
+function delSubject(i){subjDraft.splice(i,1);renderSubj()}
+function renderEv(){$('evList').innerHTML=evDraft.map((e,i)=>'<div class="ev-row"><input value="'+esc(e.name)+'" placeholder="予定名（例：期末テスト）" maxlength="30" oninput="evDraft['+i+'].name=this.value"><input type="date" value="'+esc(e.date)+'" onchange="evDraft['+i+'].date=this.value"><button type="button" class="tbtn" aria-label="削除" onclick="evDraft.splice('+i+',1);renderEv()">✕</button></div>').join('')}
+$('subjNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSubject()}});
+$('todoNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTodo()}});
+$('setForm').addEventListener('submit',e=>{e.preventDefault();addSubject();const n=Math.round(Number($('setCount').value)),m=Math.round(Number($('setMin').value));if(!(n>=1&&n<=50&&m>=1&&m<=240)){notify('枠数は1〜50、時間は1〜240分で入力してください');return}
+const old=cfg();if(data.active&&(n!==old.setCount||m!==old.setMin)){notify('タイマーを終了してから変更してください');return}
+data.settings={subjects:[...subjDraft],setMin:m,setCount:n,colors:{...(old.colors||{}),...colDraft},events:evDraft.filter(e=>e.name.trim()&&e.date).map(e=>({name:e.name.trim(),date:e.date}))};const k=todayKey(),d=data.days[k];
+if(d&&(n!==old.setCount||m!==old.setMin)){if(!totals(k).seconds&&!d.note&&!d.blocks.some(hasContents)){const tl=d.todos;data.days[k]=blank();if(tl)data.days[k].todos=tl;dirty.add(k)}else{d.setMin=m;d.maxSets=n;if(d.goal>n){d.periodGoals=spreadGoal(n,d);d.goal=n}dirty.add(k)}}
+if(n!==old.setCount||m!==old.setMin)Object.keys(data.days).filter(x=>x>k).forEach(x=>{const f=data.days[x],tl=f.todos,nt=f.note;data.days[x]=blank();if(tl)data.days[x].todos=tl;if(nt)data.days[x].note=nt;dirty.add(x)});save();$('settings').close();render();notify('設定を保存しました')})
+function fillSubjectFilter(){const sel=$('qSubject'),cur=sel.value,all=new Set(cfg().subjects);Object.values(data.days).forEach(d=>d.blocks.forEach(b=>studyItems(b).forEach(it=>it.subject&&all.add(it.subject))));sel.innerHTML='<option value="">すべての教科</option>'+[...all].map(x=>'<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>').join('')}
+function clearSearch(){$('q').value='';$('qSubject').value='';$('qFrom').value='';$('qTo').value='';runSearch()}
+function runSearch(){const q=$('q').value.trim().toLowerCase(),sub=$('qSubject').value,from=$('qFrom').value,to=$('qTo').value,out=$('searchResult');if(!q&&!sub&&!from&&!to){out.innerHTML='';return}
+const rows=[];let sec=0;Object.keys(data.days).sort().reverse().forEach(k=>{if(from&&k<from||to&&k>to)return;const d=day(k);d.blocks.forEach((b,i)=>{const at=attrib(k,i);at.its.forEach((it,j)=>{if(!(it.subject||it.task))return;if(sub&&it.subject!==sub)return;if(q&&!((it.task||'')+' '+(it.subject||'')).toLowerCase().includes(q))return;rows.push({k,s:it.subject,t:it.task,sec:at.r[j]});sec+=at.r[j]})});if(!sub&&d.note&&(!q||d.note.toLowerCase().includes(q)))rows.push({k,note:d.note})});
+out.innerHTML='<div class="search-total"><span>'+rows.length+'件 · 合計勉強時間</span><strong>'+format(Math.round(sec))+'</strong></div><p class="hint" style="margin:6px 0 4px">内容ごとの時間は、分を入力した項目はその値、未入力の項目はBlockの残り時間を等分した値です。</p>'+(rows.length?rows.slice(0,200).map(r=>'<button type="button" class="hist-row" onclick="selectDate(\''+r.k+'\')"><div><strong>'+dateObj(r.k).toLocaleDateString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',weekday:'short'})+'</strong>'+(r.note?'<div class="hit-main"><span class="subject">振り返り</span><span class="t">'+esc(r.note)+'</span></div>':'<div class="hit-main"><span class="subject">'+esc(r.s||'教科未設定')+'</span><span class="t">'+esc(r.t||'')+'</span></div>')+'</div>'+(r.sec>0?'<span>'+format(Math.round(r.sec))+'</span>':'')+'</button>').join(''):'<p class="empty-history">該当する記録がありません。</p>')}
+function renderEvents(){const t=todayKey(),list=(cfg().events||[]).filter(e=>e.date>=t).sort((a,b)=>a.date<b.date?-1:1),p=$('eventsPanel');p.classList.toggle('hidden',!list.length);p.innerHTML=list.map(e=>{const n=Math.round((dateObj(e.date)-dateObj(t))/864e5);return '<div class="ev"><span>'+esc(e.name)+'<small>'+dateObj(e.date).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'})+'</small></span><strong>'+(n?'あと '+n+'日':'今日')+'</strong></div>'}).join('')}
+function renderTodos(){const L=day(selected).todos||[];$('todoHeading').textContent=selected===todayKey()?'今日のTodo':'この日のTodo';$('todoList').innerHTML=L.length?L.map(t=>'<li class="todo'+(t.done?' done':'')+(t.carried?' carried':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTodo(\''+t.id+'\')" aria-label="完了"><span class="tt">'+esc(t.text)+(t.from?'<small>繰越</small>':'')+(t.carried?'<small>翌日へ繰越済</small>':'')+'</span>'+(!t.done&&!t.carried?'<button type="button" class="tbtn" onclick="carryTodos(\''+t.id+'\')">→翌日</button>':'')+'<button type="button" class="tbtn" aria-label="削除" onclick="delTodo(\''+t.id+'\')">✕</button></li>').join(''):'<li class="empty-todo">Todoはまだありません</li>';$('carryBtn').classList.toggle('hidden',!L.some(t=>!t.done&&!t.carried))}
+function addTodo(){const v=$('todoNew').value.trim();if(!v)return;const d=ensure(selected);(d.todos=d.todos||[]).push({id:newId(),text:v,done:false});$('todoNew').value='';save();renderTodos()}
+function toggleTodo(id){const t=((ensure(selected).todos)||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();renderTodos()}}
+function delTodo(id){const d=ensure(selected);d.todos=(d.todos||[]).filter(x=>x.id!==id);save();renderTodos()}
+function carryTodos(id){const d=ensure(selected),n=ensure(offset(selected,1));n.todos=n.todos||[];let c=0;(d.todos||[]).forEach(t=>{if(t.done||t.carried||(id&&t.id!==id))return;n.todos.push({id:newId(),text:t.text,done:false,from:selected});t.carried=true;c++});if(c){save();renderTodos();notify(c+'件を翌日のTodoに繰越しました')}else notify('繰越できるタスクがありません')}
+function refreshTimer(){if(!ready)return;let nowDay=todayKey();if(nowDay!==lastToday){if(selected===lastToday){if(!$('editor').open&&document.activeElement!==$('note')){selected=nowDay;lastToday=nowDay;tab==='daily'?render():renderHistory()}}else lastToday=nowDay}let finished=finishIfNeeded();if(finished){tab==='daily'?render():renderHistory()}else if(tab==='daily'){updateSummary();renderTimer()}else if(data.active)renderHistory()}
+setInterval(refreshTimer,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimer()});window.addEventListener('pageshow',refreshTimer);document.addEventListener('pointerdown',unlockAudio,{passive:true});
+</script><script type="module">
+/* ===== Firebase設定：Firebaseコンソール > プロジェクトの設定 > マイアプリ(Web) の値に置き換えてください ===== */
+const firebaseConfig={apiKey: "AIzaSyAkMvSlDYAIYiOGaGUB6AGHeo5f2FNTGQA",
+  authDomain: "studytimer-c72c3.firebaseapp.com",
+  databaseURL: "https://studytimer-c72c3-default-rtdb.firebaseio.com",
+  projectId: "studytimer-c72c3",
+  storageBucket: "studytimer-c72c3.firebasestorage.app",
+  messagingSenderId: "1027117419485",
+  appId: "1:1027117419485:web:2849ebd0b40f6aa775c434",
+  };
+const KEYN='study-blocks-key';
+if(firebaseConfig.apiKey.startsWith('YOUR_')){App.gate('Firebaseの設定が未入力です。HTML内の firebaseConfig を書き換えてください。');window.cloud={}}
+else{
+const B='https://www.gstatic.com/firebasejs/10.14.1/';
+const [{initializeApp},{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,onSnapshot,writeBatch}]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js')]);
+const app=initializeApp(firebaseConfig),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+let key=null,unsubs=[];const clean=o=>JSON.parse(JSON.stringify(o));
+const newKey=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function listen(){let gm=false,gd=false;const chk=()=>{if(gm&&gd&&!App.isReady())App.start()};
+ unsubs.push(onSnapshot(doc(db,'sync',key,'meta','state'),s=>{if(gm&&s.metadata.hasPendingWrites)return;if(s.exists())App.applyMeta(s.data());gm=true;chk()},e=>App.error(e)));
+ unsubs.push(onSnapshot(collection(db,'sync',key,'days'),s=>{s.docChanges().forEach(c=>{if(gd&&c.doc.metadata.hasPendingWrites)return;App.applyDay(c.doc.id,c.type==='removed'?null:c.doc.data())});gd=true;chk()},e=>App.error(e)))}
+function connect(k){try{localStorage.setItem(KEYN,k)}catch(e){}unsubs.forEach(f=>f());unsubs=[];key=k;App.signedIn({uid:k,displayName:k});listen()}
+window.cloud={
+ push(days,meta){if(!key)return;const b=writeBatch(db);for(const k in days)if(days[k])b.set(doc(db,'sync',key,'days',k),clean(days[k]));b.set(doc(db,'sync',key,'meta','state'),clean(meta));b.commit().catch(e=>App.error(e))},
+ create(){connect(newKey())},
+ join(v){v=(v||'').trim();if(!/^[A-Za-z0-9_-]{16,64}$/.test(v)){alert('同期コードの形式が正しくありません');return}connect(v)},
+ logout(){try{localStorage.removeItem(KEYN)}catch(e){}location.reload()}
+};
+let saved=null;try{saved=localStorage.getItem(KEYN)}catch(e){}
+saved?connect(saved):App.signedOut();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
